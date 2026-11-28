@@ -6,8 +6,8 @@ pipeline {
     /* Variables globales */
     environment {
         // Nom local de l'image 
-        backend-image = 'emp_backend_img'
-        frontend-image = 'emp_frontend_img'
+        BACKEND_IMAGE = 'emp_backend_img'
+        FRONTEND_IMAGE = 'emp_frontend_img'
         
         // Repo folders
         
@@ -65,7 +65,7 @@ pipeline {
                 /* On construit l'image Docker en tag 'latest'
                    Le Dockerfile doit être à la racine du repo */
                 sh """
-                    docker build -t ${backend-image}:latest ${backendF}
+                    docker build -t ${BACKEND_IMAGE}:latest ${backendF}
                 """
             }
         }
@@ -77,7 +77,7 @@ pipeline {
 
                     /* On construit l'image Docker en tag 'latest'
                     Le Dockerfile doit être à la racine du repo */
-                        sh 'docker build -t ${backend-image}:latest ${backendF}'
+                        sh 'docker build -t ${BACKEND_IMAGE}:latest ${backendF}'
                             
                     }
                 }
@@ -89,7 +89,7 @@ pipeline {
                     /* On construit l'image Docker en tag 'latest'
                     Le Dockerfile doit être à la racine du repo */
                         sh """
-                            docker build -t ${frontend-image}:latest ${frontendF}
+                            docker build -t ${FRONTEND_IMAGE}:latest ${frontendF}
                         """
                     }
                 }
@@ -119,8 +119,8 @@ pipeline {
 
                         // retag l'image locale avec ton namespace Docker Hub
                         sh """
-                            docker tag ${backend-image}:latest ${DOCKERHUB_USER}/${backend-image}:latest
-                            docker push ${DOCKERHUB_USER}/${backend-image}:latest
+                            docker tag ${BACKEND_IMAGE}:latest ${DOCKERHUB_USER}/${BACKEND_IMAGE}:latest
+                            docker push ${DOCKERHUB_USER}/${BACKEND_IMAGE}:latest
                         """
 
                         // logout 
@@ -154,8 +154,8 @@ pipeline {
 
                         // retag l'image locale avec ton namespace Docker Hub
                         sh """
-                            docker tag ${frontend-image}:latest ${DOCKERHUB_USER}/${frontend-image}:latest
-                            docker push ${DOCKERHUB_USER}/${frontend-image}:latest
+                            docker tag ${FRONTEND_IMAGE}:latest ${DOCKERHUB_USER}/${FRONTEND_IMAGE}:latest
+                            docker push ${DOCKERHUB_USER}/${FRONTEND_IMAGE}:latest
                         """
 
                         // logout 
